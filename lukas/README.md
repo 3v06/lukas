@@ -1,0 +1,15 @@
+# LUKAS — private vault
+
+Python 3.11+ starter implementation. Windows: install Python, open PowerShell in this folder, run `py -m venv .venv`, then `.venv\Scripts\python -m pip install -r requirements.txt`. Copy `.env.example` to `.env` and fill values. Run `.venv\Scripts\python main.py`. Linux: use `python3 -m venv .venv` and `.venv/bin/python` instead.
+
+## Discord configuration
+Visit https://discord.com/developers/applications and create an application named lukas. Create/reset its bot token, enable Message Content Intent, disable public bot installation where available. Use the installation settings to invite it to your private guild with bot and applications.commands scopes. Grant View Channels, Send Messages, Read Message History, Attach Files, Embed Links, Manage Channels, Manage Roles, Manage Messages. Do not grant Administrator. Enable Developer Mode in Discord and copy your server ID and your own user ID into GUILD_ID and OWNER_ID. Keep the token secret. Run /setup and /dashboard. Existing channels are not secured or modified by setup. Check channel permissions manually.
+
+## Dashboard
+Set a strong unique WEB_PASSWORD; visit http://127.0.0.1:8765 and log in as owner. It is read-only and local-only. For a VPS use an SSH tunnel, not a public HTTP port. AI requires a separately billed OpenAI API key; /ask sends your prompt externally, not your entire vault. Disable AI by leaving the key blank.
+
+## Storage and backup
+Attachments posted by the owner in configured categories are copied to content-addressed local files. Links are indexed. /upload stores locally; Discord messages and attachments remain subject to Discord retention and limits. Search covers metadata, not file contents. Physical duplicate files are deduplicated. /backup and daily backups copy the SQLite database and blobs to data/backups. Backups consume disk space and have no automatic retention. Copy backups to encrypted external storage. To restore, stop the bot, preserve the current data folder, then copy a selected backup's vault.sqlite3 and blobs into the data folder. Restart. Backups are not a transactional snapshot of concurrent file uploads. No server structure restoration is implemented. Never rely on Discord as your only copy. Local files are not encrypted by this app; use BitLocker or encrypted disks. Do not expose the dashboard to the internet.
+
+## Scope and verification
+Source syntax was checked, but live Discord and OpenAI integration have not been tested. This is a functional starter, not a fully audited production system. Missing: AI document/image ingestion, semantic search, link health checks, external cloud sync, automatic channel routing, full server configuration export/restore, media collections/previews, historical import, full permission editor, web editing, and automated integration tests. /lockdown only changes the everyone overwrite. Discord administrators can bypass channel restrictions. Use a dedicated private test server first. No credentials are included.
